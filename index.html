@@ -1,0 +1,890 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Yekta Ulaş Kesik - Frontend Engineer</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Roboto+Mono&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'surface-bright': '#FFFFFF',
+              primary: '#0096a6',
+              'on-secondary-fixed': '#001f24',
+              'on-primary-fixed': '#001f24',
+              'primary-container': '#00e5ff',
+              'surface-variant': '#F3F0EF',
+              secondary: '#4a6267',
+              'on-error-container': '#410002',
+              'on-primary-fixed-variant': '#004f58',
+              'on-primary-container': '#001f24',
+              outline: '#6f797a',
+              'on-secondary-container': '#051f23',
+              'primary-fixed': '#9cf0ff',
+              'on-surface-variant': '#3f484a',
+              'inverse-surface': '#2e3132',
+              'surface-container-highest': '#e1e3e4',
+              background: '#FFFFFF',
+              'surface-dim': '#d9dbdc',
+              'on-error': '#ffffff',
+              'surface-container-high': '#f1f1f1',
+              error: '#ba1a1a',
+              'surface-container-lowest': '#ffffff',
+              'on-tertiary': '#ffffff',
+              'secondary-fixed': '#cde7ed',
+              'surface-container-low': '#f9f6f5',
+              'on-tertiary-fixed': '#251a00',
+              'on-secondary-fixed-variant': '#334a4f',
+              'secondary-fixed-dim': '#b1cbd0',
+              'on-primary': '#ffffff',
+              'inverse-primary': '#00daf3',
+              tertiary: '#b5a300',
+              'on-surface': '#191c1d',
+              'on-secondary': '#ffffff',
+              'secondary-container': '#cde7ed',
+              'tertiary-fixed-dim': '#f3bf26',
+              'on-background': '#2F2E2E',
+              'tertiary-fixed': '#ffdf96',
+              'surface-container': '#F3F0EF',
+              'outline-variant': '#bfc8ca',
+              'inverse-on-surface': '#eff1f1',
+              'primary-fixed-dim': '#00daf3',
+              'tertiary-container': '#fec931',
+              'on-tertiary-container': '#3a3000',
+              surface: '#FFFFFF',
+              'surface-tint': '#006875',
+              'error-container': '#ffdad6',
+              'on-tertiary-fixed-variant': '#594400',
+            },
+            borderRadius: {
+              DEFAULT: '0.125rem',
+              lg: '0.25rem',
+              xl: '0.5rem',
+              full: '0.75rem',
+            },
+            fontFamily: {
+              headline: ['Space Grotesk'],
+              body: ['Inter'],
+              label: ['Inter'],
+              mono: ['Roboto Mono'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          'FILL' 0,
+          'wght' 300,
+          'GRAD' 0,
+          'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <!-- TopNavBar from COMPONENTS_8 -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md shadow-[0_20px_40px_rgba(47,46,46,0.05)] font-['Space_Grotesk']"
+    >
+      <div
+        class="flex justify-between items-center px-12 py-6 max-w-screen-2xl mx-auto"
+      >
+        <div class="text-xl font-bold tracking-tighter text-[#2F2E2E]">
+          YEKTA ULAŞ KESİK
+        </div>
+        <div
+          class="hidden md:flex items-center gap-8 text-[0.75rem] font-bold uppercase tracking-[0.1em]"
+        >
+          <a
+            class="text-[#2F2E2E] hover:text-cyan-800 transition-colors"
+            href="#about"
+            >About</a
+          >
+          <a
+            class="text-[#2F2E2E] hover:text-cyan-800 transition-colors"
+            href="#projects"
+            >Projects</a
+          >
+          <a
+            class="text-[#2F2E2E] hover:text-cyan-800 transition-colors"
+            href="#experience"
+            >Experience</a
+          >
+
+          <a
+            class="text-[#2F2E2E] hover:text-cyan-800 transition-colors"
+            href="#contact"
+            >Contact</a
+          >
+        </div>
+        <button
+          onclick="window.location.href = './YektaUlasKesikCV.pdf'"
+          class="bg-[#00daf3] text-on-primary-container font-bold px-6 py-2 rounded-lg transition-all active:opacity-80 active:scale-95 uppercase text-[0.75rem] tracking-widest"
+        >
+          Download CV
+        </button>
+      </div>
+      <div class="bg-[#F3F0EF] h-[1px] w-full"></div>
+    </nav>
+    <main class="relative">
+      <!-- Hero Section -->
+      <section
+        class="min-h-screen flex flex-col justify-center px-8 pt-24 overflow-hidden bg-white"
+        id="about"
+      >
+        <div
+          class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+        >
+          <div class="lg:col-span-7 z-10">
+            <h1
+              class="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-on-background mb-6"
+            >
+              BUILDING DIGITAL <br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-cyan-800"
+                >EXPERIENCES</span
+              >
+              <br />
+              WITH PRECISION
+            </h1>
+            <p
+              class="text-on-surface-variant text-lg md:text-xl max-w-xl mb-10 leading-relaxed"
+            >
+              I architect high-performance frontend interfaces where motion
+              meets logic. Specialized in React & Next, TypeScript, and the art
+              of design.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button
+                class="px-8 py-4 bg-cyan-800 text-white font-bold rounded shadow-xl shadow-cyan-800/10 hover:shadow-cyan-800/20 transition-all flex items-center gap-2 group"
+              >
+                View Projects
+                <span
+                  class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                  >arrow_forward</span
+                >
+              </button>
+              <button
+                class="px-8 py-4 border border-outline-variant text-cyan-800 hover:bg-surface-container-high transition-colors rounded font-bold uppercase tracking-widest text-xs"
+              >
+                Download CV
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 relative">
+            <div
+              class="aspect-square relative w-full flex items-center justify-center"
+            >
+              <!-- Abstract Kinetic Element -->
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-cyan-100 to-transparent rounded-full blur-3xl"
+              ></div>
+              <div
+                class="relative w-full aspect-square border border-outline-variant/30 p-4 rounded-xl rotate-3 flex items-center justify-center bg-surface-container-low/50 backdrop-blur-sm shadow-xl"
+              >
+                <img
+                  class="w-full h-full object-cover rounded-lg transition-all duration-700 opacity-90"
+                  data-alt="Close-up of a high-tech computer circuit board with glowing blue light paths and futuristic digital architecture aesthetic"
+                  src="profile_picture.png"
+                />
+                <div
+                  class="absolute -bottom-6 -right-6 p-6 bg-white rounded-xl border border-outline-variant shadow-2xl"
+                >
+                  <div class="font-mono text-cyan-800 text-xs mb-1">
+                    CURRENT STATUS
+                  </div>
+                  <div
+                    class="text-on-background font-bold uppercase tracking-tight"
+                  >
+                    Open for Collaboration
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Skills Section: Bento Grid -->
+      <section class="py-24 px-8 bg-surface-container-low">
+        <div class="max-w-6xl mx-auto">
+          <div class="mb-16">
+            <div class="flex items-center gap-4 mb-2">
+              <div class="h-[2px] w-12 bg-cyan-800"></div>
+              <span
+                class="font-mono text-cyan-800 text-xs uppercase tracking-widest"
+                >Capabilities</span
+              >
+            </div>
+            <h2 class="text-4xl font-bold tracking-tight text-on-background">
+              ENGINEERING STACK
+            </h2>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Skill Card 1 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="#000000"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 0 512 512"
+                >
+                  <title>ionicons-v5_logos</title>
+                  <path
+                    d="M410.66,180.72h0q-7.67-2.62-15.45-4.88,1.29-5.25,2.38-10.56c11.7-56.9,4.05-102.74-22.06-117.83-25-14.48-66,.61-107.36,36.69q-6.1,5.34-11.95,11-3.9-3.76-8-7.36c-43.35-38.58-86.8-54.83-112.88-39.69-25,14.51-32.43,57.6-21.9,111.53q1.58,8,3.55,15.93c-6.15,1.75-12.09,3.62-17.77,5.6C48.46,198.9,16,226.73,16,255.59c0,29.82,34.84,59.72,87.77,77.85q6.44,2.19,13,4.07Q114.64,346,113,354.68c-10,53-2.2,95.07,22.75,109.49,25.77,14.89,69-.41,111.14-37.31q5-4.38,10-9.25,6.32,6.11,13,11.86c40.8,35.18,81.09,49.39,106,34.93,25.75-14.94,34.12-60.14,23.25-115.13q-1.25-6.3-2.88-12.86,4.56-1.35,8.93-2.79c55-18.27,90.83-47.81,90.83-78C496,226.62,462.5,198.61,410.66,180.72Zm-129-81.08c35.43-30.91,68.55-43.11,83.65-34.39h0c16.07,9.29,22.32,46.75,12.22,95.88q-1,4.8-2.16,9.57a487.83,487.83,0,0,0-64.18-10.16,481.27,481.27,0,0,0-40.57-50.75Q276,104.57,281.64,99.64ZM157.73,280.25q6.51,12.6,13.61,24.89,7.23,12.54,15.07,24.71a435.28,435.28,0,0,1-44.24-7.13C146.41,309,151.63,294.75,157.73,280.25Zm0-48.33c-6-14.19-11.08-28.15-15.25-41.63,13.7-3.07,28.3-5.58,43.52-7.48q-7.65,11.94-14.72,24.23T157.7,231.92Zm10.9,24.17q9.48-19.77,20.42-38.78h0q10.93-19,23.27-37.13c14.28-1.08,28.92-1.65,43.71-1.65s29.52.57,43.79,1.66q12.21,18.09,23.13,37t20.69,38.6Q334,275.63,323,294.73h0q-10.91,19-23,37.24c-14.25,1-29,1.55-44,1.55s-29.47-.47-43.46-1.38q-12.43-18.19-23.46-37.29T168.6,256.09ZM340.75,305q7.25-12.58,13.92-25.49h0a440.41,440.41,0,0,1,16.12,42.32A434.44,434.44,0,0,1,326,329.48Q333.62,317.39,340.75,305Zm13.72-73.07q-6.64-12.65-13.81-25h0q-7-12.18-14.59-24.06c15.31,1.94,30,4.52,43.77,7.67A439.89,439.89,0,0,1,354.47,231.93ZM256.23,124.48h0a439.75,439.75,0,0,1,28.25,34.18q-28.35-1.35-56.74,0C237.07,146.32,246.62,134.87,256.23,124.48ZM145.66,65.86c16.06-9.32,51.57,4,89,37.27,2.39,2.13,4.8,4.36,7.2,6.67A491.37,491.37,0,0,0,201,160.51a499.12,499.12,0,0,0-64.06,10q-1.83-7.36-3.3-14.82h0C124.59,109.46,130.58,74.61,145.66,65.86ZM122.25,317.71q-6-1.71-11.85-3.71c-23.4-8-42.73-18.44-56-29.81C42.52,274,36.5,263.83,36.5,255.59c0-17.51,26.06-39.85,69.52-55q8.19-2.85,16.52-5.21a493.54,493.54,0,0,0,23.4,60.75A502.46,502.46,0,0,0,122.25,317.71Zm111.13,93.67c-18.63,16.32-37.29,27.89-53.74,33.72h0c-14.78,5.23-26.55,5.38-33.66,1.27-15.14-8.75-21.44-42.54-12.85-87.86q1.53-8,3.5-16a480.85,480.85,0,0,0,64.69,9.39,501.2,501.2,0,0,0,41.2,51C239.54,405.83,236.49,408.65,233.38,411.38Zm23.42-23.22c-9.72-10.51-19.42-22.14-28.88-34.64q13.79.54,28.08.54c9.78,0,19.46-.21,29-.64A439.33,439.33,0,0,1,256.8,388.16Zm124.52,28.59c-2.86,15.44-8.61,25.74-15.72,29.86-15.13,8.78-47.48-2.63-82.36-32.72-4-3.44-8-7.13-12.07-11a484.54,484.54,0,0,0,40.23-51.2,477.84,477.84,0,0,0,65-10.05q1.47,5.94,2.6,11.64h0C383.81,377.58,384.5,399.56,381.32,416.75Zm17.4-102.64h0c-2.62.87-5.32,1.71-8.06,2.53a483.26,483.26,0,0,0-24.31-60.94,481.52,481.52,0,0,0,23.36-60.06c4.91,1.43,9.68,2.93,14.27,4.52,44.42,15.32,71.52,38,71.52,55.43C475.5,274.19,446.23,298.33,398.72,314.11Z"
+                  />
+                  <path
+                    d="M256,298.55a43,43,0,1,0-42.86-43A42.91,42.91,0,0,0,256,298.55Z"
+                  />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >React</span
+              >
+            </div>
+            <!-- Skill Card 2 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="#000000"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 0 24 24"
+                  role="img"
+                >
+                  <title>Next.js icon</title>
+                  <path
+                    d="M17.813 22.502c-.089.047-.084.066.005.021a.228.228 0 0 0 .07-.047c0-.016-.002-.014-.075.026zm.178-.094c-.042.033-.042.035.009.009.028-.014.052-.03.052-.035 0-.019-.012-.014-.061.026zm.117-.071c-.042.033-.042.035.009.009.028-.014.052-.03.052-.035 0-.019-.012-.014-.061.026zm.117-.07c-.042.033-.042.035.009.009.028-.014.052-.03.052-.035 0-.019-.012-.014-.061.026zm.162-.105c-.082.052-.108.087-.035.047.052-.03.136-.094.122-.096a.466.466 0 0 0-.087.049zM11.214.006c-.052.005-.216.021-.364.033-3.408.307-6.601 2.146-8.623 4.973a11.876 11.876 0 0 0-2.118 5.243c-.096.659-.108.854-.108 1.748s.012 1.088.108 1.748c.652 4.506 3.859 8.292 8.208 9.695.779.251 1.6.422 2.533.525.364.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.206-.106.246-.134.218-.157a231.73 231.73 0 0 1-1.954-2.62l-1.919-2.592-2.404-3.558a332.01 332.01 0 0 0-2.421-3.556c-.009-.002-.019 1.579-.023 3.509-.007 3.38-.009 3.516-.052 3.596a.424.424 0 0 1-.206.213c-.075.038-.141.045-.495.045H7.81l-.108-.068a.442.442 0 0 1-.157-.171l-.049-.106.005-4.703.007-4.705.073-.091a.637.637 0 0 1 .174-.143c.096-.047.134-.052.54-.052.479 0 .558.019.683.155a466.83 466.83 0 0 1 2.895 4.361c1.558 2.362 3.687 5.587 4.734 7.171l1.9 2.878.096-.063a12.34 12.34 0 0 0 2.465-2.163 11.94 11.94 0 0 0 2.824-6.134c.096-.659.108-.854.108-1.748s-.012-1.088-.108-1.748c-.652-4.506-3.859-8.292-8.208-9.695a12.552 12.552 0 0 0-2.498-.523c-.225-.023-1.776-.049-1.97-.03zm4.912 7.258a.471.471 0 0 1 .237.277c.019.061.023 1.365.019 4.304l-.007 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.009-3.096.023-3.15a.484.484 0 0 1 .232-.296c.096-.049.131-.054.5-.054.347 0 .408.005.486.047z"
+                  />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >Next</span
+              >
+            </div>
+            <!-- Skill Card 3 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    fill-rule="nonzero"
+                    clip-rule="nonzero"
+                    d="M0 1.75C0 0.783501 0.783502 0 1.75 0H14.25C15.2165 0 16 0.783502 16 1.75V3.75C16 4.16421 15.6642 4.5 15.25 4.5C14.8358 4.5 14.5 4.16421 14.5 3.75V1.75C14.5 1.61193 14.3881 1.5 14.25 1.5H1.75C1.61193 1.5 1.5 1.61193 1.5 1.75V14.25C1.5 14.3881 1.61193 14.5 1.75 14.5H15.25C15.6642 14.5 16 14.8358 16 15.25C16 15.6642 15.6642 16 15.25 16H1.75C0.783501 16 0 15.2165 0 14.25V1.75ZM4.75 6.5C4.75 6.08579 5.08579 5.75 5.5 5.75H9.25C9.66421 5.75 10 6.08579 10 6.5C10 6.91421 9.66421 7.25 9.25 7.25H8.25V12.5C8.25 12.9142 7.91421 13.25 7.5 13.25C7.08579 13.25 6.75 12.9142 6.75 12.5V7.25H5.5C5.08579 7.25 4.75 6.91421 4.75 6.5ZM11.2757 6.58011C11.6944 6.08164 12.3507 5.75 13.25 5.75C14.0849 5.75 14.7148 6.03567 15.1394 6.48481C15.4239 6.78583 15.4105 7.26052 15.1095 7.54505C14.8085 7.82958 14.3338 7.81621 14.0493 7.51519C13.9394 7.39898 13.7204 7.25 13.25 7.25C12.7493 7.25 12.5306 7.41836 12.4243 7.54489C12.2934 7.70065 12.25 7.896 12.25 8C12.25 8.104 12.2934 8.29935 12.4243 8.45511C12.5306 8.58164 12.7493 8.75 13.25 8.75C13.3257 8.75 13.3988 8.76121 13.4676 8.78207C14.1307 8.87646 14.6319 9.17251 14.9743 9.58011C15.3684 10.0493 15.5 10.604 15.5 11C15.5 11.396 15.3684 11.9507 14.9743 12.4199C14.5556 12.9184 13.8993 13.25 13 13.25C12.1651 13.25 11.5352 12.9643 11.1106 12.5152C10.8261 12.2142 10.8395 11.7395 11.1405 11.4549C11.4415 11.1704 11.9162 11.1838 12.2007 11.4848C12.3106 11.601 12.5296 11.75 13 11.75C13.5007 11.75 13.7194 11.5816 13.8257 11.4551C13.9566 11.2993 14 11.104 14 11C14 10.896 13.9566 10.7007 13.8257 10.5449C13.7194 10.4184 13.5007 10.25 13 10.25C12.9243 10.25 12.8512 10.2388 12.7824 10.2179C12.1193 10.1235 11.6181 9.82749 11.2757 9.41989C10.8816 8.95065 10.75 8.396 10.75 8C10.75 7.604 10.8816 7.04935 11.2757 6.58011Z"
+                    fill="#000000"
+                  />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >TypeScript</span
+              >
+            </div>
+            <!-- Skill Card 4 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M7.5 3C5.63333 3 4.46667 4 4 5.99999C4.7 4.99999 5.51667 4.625 6.45 4.87499C6.98252 5.01763 7.36314 5.43155 7.78443 5.88974C8.47074 6.63613 9.26506 7.49999 11 7.49999C12.8667 7.49999 14.0333 6.49999 14.5 4.5C13.8 5.49999 12.9833 5.87499 12.05 5.62499C11.5175 5.48235 11.1369 5.06844 10.7156 4.61025C10.0293 3.86386 9.23494 3 7.5 3ZM4 7.49999C2.13333 7.49999 0.966667 8.49998 0.5 10.5C1.2 9.49998 2.01667 9.12498 2.95 9.37498C3.48252 9.51762 3.86314 9.93154 4.28443 10.3897C4.97074 11.1361 5.76506 12 7.5 12C9.36667 12 10.5333 11 11 8.99998C10.3 9.99998 9.48333 10.375 8.55 10.125C8.01748 9.98234 7.63686 9.56843 7.21557 9.11023C6.52926 8.36385 5.73494 7.49999 4 7.49999Z"
+                    stroke="#000000"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >Tailwind</span
+              >
+            </div>
+            <!-- Skill Card 5 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="#000000"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 -0.5 25 25"
+                >
+                  <path
+                    d="m17.54 16.745c.893-.089 1.585-.837 1.585-1.746 0-.036-.001-.072-.003-.108v.005c-.047-.963-.834-1.726-1.801-1.736h-.065c-.968.036-1.739.829-1.739 1.802 0 .022 0 .044.001.067v-.003c.026.473.22.897.522 1.217l-.001-.001c-1.187 2.214-3.001 3.96-5.204 5.031l-.069.03c-1.192.66-2.614 1.048-4.127 1.048-.383 0-.761-.025-1.13-.073l.044.005c-1.361-.131-2.533-.844-3.277-1.884l-.009-.014c-.537-.755-.858-1.695-.858-2.711 0-.837.218-1.623.601-2.305l-.012.024c.547-1.036 1.293-1.898 2.194-2.562l.021-.014c-.171-.453-.324-.999-.432-1.56l-.011-.066c-4.683 3.349-4.208 7.93-2.786 10.095 1.243 1.586 3.159 2.596 5.311 2.596.098 0 .195-.002.292-.006h-.014c.035.001.077.001.119.001.647 0 1.276-.075 1.88-.216l-.056.011c4.008-.734 7.29-3.317 8.974-6.814l.032-.074z"
+                  />
+                  <path
+                    d="m23.18 12.799c-2.403-2.74-5.91-4.46-9.82-4.46-.119 0-.239.002-.357.005h.018-.538c-.283-.567-.86-.95-1.526-.95-.02 0-.039 0-.059.001h.003-.039c-.966.014-1.744.8-1.744 1.768 0 .029.001.057.002.085v-.004c.045.963.832 1.728 1.8 1.738h.079c.714-.028 1.317-.472 1.577-1.094l.004-.012h.585c2.554.003 4.924.787 6.884 2.128l-.042-.027c1.531.98 2.713 2.388 3.392 4.055l.021.058c.26.542.411 1.178.411 1.849 0 .71-.169 1.38-.47 1.972l.011-.025c-.777 1.586-2.379 2.658-4.231 2.658-.068 0-.135-.001-.202-.004h.01c-1.137-.024-2.21-.274-3.183-.707l.052.021c-.379.316-1.011.836-1.47 1.153 1.214.596 2.638.959 4.143.994h.012c.059.002.128.003.197.003 2.552 0 4.787-1.355 6.026-3.384l.018-.031c.342-.811.54-1.753.54-2.742 0-1.98-.796-3.774-2.085-5.079l.001.001-.015.032z"
+                  />
+                  <path
+                    d="m6.844 17.316c.044.964.833 1.731 1.803 1.738h.064c.968-.033 1.741-.827 1.741-1.8 0-.99-.799-1.794-1.788-1.801h-.067c-.01-.001-.022-.001-.033-.001-.073 0-.143.011-.209.033l.005-.001c-1.07-1.741-1.703-3.85-1.703-6.107 0-.364.016-.724.049-1.079l-.003.046c.091-1.906.791-3.633 1.907-5.007l-.012.016c.991-1.071 2.387-1.753 3.944-1.803h.009c3.412-.064 4.835 4.188 4.945 5.878l1.582.473c-.368-5.181-3.59-7.901-6.671-7.901-3.132.163-5.731 2.27-6.622 5.131l-.014.052c-.438 1.262-.692 2.716-.692 4.229 0 2.588.741 5.003 2.021 7.044l-.032-.055c-.143.216-.228.481-.228.766 0 .053.003.105.009.156l-.001-.006z"
+                  />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >Redux</span
+              >
+            </div>
+            <!-- Skill Card 6 -->
+            <div
+              class="p-6 bg-white border border-outline-variant/20 rounded-lg flex flex-col items-center justify-center gap-4 group hover:bg-surface-variant transition-colors shadow-sm"
+            >
+              <div class="p-4 bg-surface-container-low rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36px"
+                  height="36px"
+                  viewBox="0 0 48 48"
+                >
+                  <defs>
+                    <style>
+                      .a {
+                        fill: none;
+                        stroke: #000000;
+                        stroke-linecap: round;
+                        stroke-linejoin: round;
+                        stroke-width: 3px;
+                      }
+                    </style>
+                  </defs>
+                  <path
+                    class="a"
+                    d="M4.21,22.12a2.87,2.87,0,0,0,0,3.77L22.12,43.8a2.87,2.87,0,0,0,3.77,0l17.9-17.91a2.85,2.85,0,0,0,0-3.77L25.89,4.21A2.68,2.68,0,0,0,24,3.51h0a2.66,2.66,0,0,0-1.88.71Z"
+                  />
+                  <line class="a" x1="26.33" y1="17.85" x2="30.15" y2="21.67" />
+                  <line class="a" x1="17.4" y1="8.92" x2="21.67" y2="13.19" />
+                  <circle class="a" cx="24" cy="32.41" r="3.3" />
+                  <circle class="a" cx="24" cy="15.52" r="3.3" />
+                  <circle class="a" cx="32.48" cy="24" r="3.3" />
+                  <line class="a" x1="24" y1="29.11" x2="24" y2="18.82" />
+                </svg>
+              </div>
+              <span
+                class="font-bold text-sm tracking-tight text-on-background uppercase"
+                >Git</span
+              >
+            </div>
+          </div>
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+              class="p-8 bg-white rounded-lg border border-outline-variant/30 shadow-sm"
+            >
+              <h3
+                class="text-xl font-bold mb-4 flex items-center gap-2 text-on-background"
+              >
+                <span
+                  class="material-symbols-outlined text-cyan-800"
+                  data-icon="architecture"
+                  >architecture</span
+                >
+                Interface Architecture
+              </h3>
+              <p class="text-on-surface-variant leading-relaxed">
+                Crafting scalable component libraries with atomic design
+                principles. Focus on accessibility, performance, and
+                cross-platform consistency.
+              </p>
+            </div>
+            <div
+              class="p-8 bg-white rounded-lg border border-outline-variant/30 shadow-sm"
+            >
+              <h3
+                class="text-xl font-bold mb-4 flex items-center gap-2 text-on-background"
+              >
+                <span
+                  class="material-symbols-outlined text-cyan-800"
+                  data-icon="auto_awesome"
+                  >auto_awesome</span
+                >
+                Motion Engineering
+              </h3>
+              <p class="text-on-surface-variant leading-relaxed">
+                Implementing purposeful micro-interactions and transitions that
+                guide user focus and establish brand character through kinetic
+                logic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Project Highlights -->
+      <section class="py-24 px-8 overflow-hidden bg-white" id="projects">
+        <div class="max-w-6xl mx-auto">
+          <div
+            class="flex justify-between items-end mb-16 border-b border-outline-variant/20 pb-8"
+          >
+            <div>
+              <h2 class="text-4xl font-bold tracking-tight text-on-background">
+                SELECTED WORKS
+              </h2>
+            </div>
+          </div>
+          <div class="space-y-32">
+            <!-- Project 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div
+                class="lg:col-span-7 bg-surface-container-low p-4 rounded-xl group relative shadow-inner"
+              >
+                <div class="overflow-hidden rounded-lg bg-surface-variant">
+                  <img
+                    class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
+                    src="./Racon360.png"
+                  />
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div
+                  class="text-xs font-mono text-cyan-800 mb-2 uppercase tracking-widest"
+                >
+                  01 / ERP
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 text-on-background tracking-tighter"
+                >
+                  Racon360®
+                </h3>
+                <p class="text-on-surface-variant mb-6 text-lg leading-relaxed">
+                  Racon360 is a comprehensive solution designed for modern
+                  construction sites, bringing together planning, monitoring,
+                  and management tools into a single intelligent
+                  platform—ensuring efficiency, transparency, and future-ready
+                  operations.
+                </p>
+                <div class="flex gap-4 mb-8">
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >REACT</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >DEVEXTREME</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >JAVASCRIPT</span
+                  >
+                </div>
+
+                <button
+                  onclick="window.open(`https://www.racon360.com`, '_blank')"
+                  class="flex items-center gap-2 font-bold text-on-background border-b-2 border-cyan-800 pb-1 hover:text-cyan-800 transition-colors uppercase text-xs tracking-[0.2em]"
+                >
+                  EXPLORE PROJECT
+                  <span class="material-symbols-outlined text-sm"
+                    >open_in_new</span
+                  >
+                </button>
+              </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-5 order-2 lg:order-1">
+                <div
+                  class="text-xs font-mono text-cyan-800 mb-2 uppercase tracking-widest"
+                >
+                  02 / E-Commerce
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 text-on-background tracking-tighter"
+                >
+                  Nahdi Online Pharmacy
+                </h3>
+                <p class="text-on-surface-variant mb-6 text-lg leading-relaxed">
+                  Nahdi Online is a large-scale e-commerce platform serving over
+                  200 million users, offering a comprehensive range of health,
+                  beauty, and wellness products. It is designed with a strong
+                  focus on performance optimization, scalability, and seamless
+                  user experience.
+                </p>
+                <div class="flex gap-4 mb-8">
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >NEXT.JS</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >TYPESCRIPT</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >TAILWIND</span
+                  >
+                </div>
+
+                <button
+                  onclick="
+                    window.open(`https://www.nahdionline.com/en-ae`, '_blank')
+                  "
+                  class="flex items-center gap-2 font-bold text-on-background border-b-2 border-cyan-800 pb-1 hover:text-cyan-800 transition-colors uppercase text-xs tracking-[0.2em]"
+                >
+                  EXPLORE PROJECT
+                  <span class="material-symbols-outlined text-sm"
+                    >open_in_new</span
+                  >
+                </button>
+              </div>
+              <div
+                class="lg:col-span-7 bg-surface-container-low p-4 rounded-xl group relative order-1 lg:order-2 shadow-inner"
+              >
+                <div class="overflow-hidden rounded-lg bg-surface-variant">
+                  <img
+                    class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
+                    data-alt="Sleek financial dashboard interface with vibrant data visualizations, dark mode aesthetic, and glowing UI elements on a dark screen"
+                    src="./nahdi_image.jpeg"
+                  />
+                </div>
+              </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div
+                class="lg:col-span-7 bg-surface-container-low p-4 rounded-xl group relative shadow-inner"
+              >
+                <div class="overflow-hidden rounded-lg bg-surface-variant">
+                  <img
+                    class="w-[620px] h-[352px] object-cover group-hover:scale-105 transition-all duration-700"
+                    src="./Mepsan_cash_register.jpg"
+                    alt="Mepsan cash register interface"
+                  />
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div
+                  class="text-xs font-mono text-cyan-800 mb-2 uppercase tracking-widest"
+                >
+                  03 / FINTECH
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 text-on-background tracking-tighter"
+                >
+                  MEPSAN PAYMENTS PLATFORM
+                </h3>
+                <p class="text-on-surface-variant mb-6 text-lg leading-relaxed">
+                  Mepsan`s new-generation POS and fiscal device platform goes
+                  beyond traditional retail systems by embedding advanced
+                  fintech capabilities at its core. It supports secure payment
+                  orchestration, real-time transaction processing, and
+                  integration with financial institutions—delivering a fast,
+                  compliant, and scalable solution for modern businesses.
+                </p>
+                <div class="flex gap-4 mb-8">
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >JAVASCRIPT</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >PYTHON</span
+                  >
+                  <span
+                    class="text-[0.65rem] font-bold px-3 py-1 bg-surface-container border border-outline-variant/30 text-cyan-800 tracking-widest"
+                    >TAILWIND</span
+                  >
+                </div>
+
+                <button
+                  onclick="
+                    window.open(
+                      `https://www.mepsan.com.tr/odeme-sistemleri-teknolojileri/`,
+                      '_blank',
+                    )
+                  "
+                  class="flex items-center gap-2 font-bold text-on-background border-b-2 border-cyan-800 pb-1 hover:text-cyan-800 transition-colors uppercase text-xs tracking-[0.2em]"
+                >
+                  EXPLORE PROJECT
+                  <span class="material-symbols-outlined text-sm"
+                    >open_in_new</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Experience Section -->
+      <section class="py-24 px-8 bg-surface-container-low" id="experience">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-16 text-center">
+            <h2
+              class="text-4xl font-bold tracking-tight mb-4 text-on-background"
+            >
+              CAREER TIMELINE
+            </h2>
+            <p
+              class="text-on-surface-variant font-mono uppercase text-xs tracking-[0.3em]"
+            >
+              Tracing the evolution of the code.
+            </p>
+          </div>
+          <div class="relative">
+            <!-- Vertical Axis -->
+            <div
+              class="absolute left-1/2 -translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-cyan-800 via-cyan-600 to-transparent opacity-20"
+            ></div>
+            <div class="space-y-16 relative">
+              <!-- Node 1 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="text-right pr-12 hidden md:block">
+                  <div class="text-cyan-800 font-bold text-lg tracking-tighter">
+                    2025 — PRESENT
+                  </div>
+                  <div
+                    class="text-on-surface-variant text-xs font-mono uppercase"
+                  >
+                    FRANKFURT, GERMANY
+                  </div>
+                </div>
+                <div class="relative pl-12 md:pl-12">
+                  <div
+                    class="absolute left-[-6px] md:left-[-6px] top-2 w-3 h-3 bg-cyan-800 rounded-full shadow-[0_0_15px_rgba(0,150,166,0.3)]"
+                  ></div>
+                  <h4 class="text-xl font-bold mb-1 text-on-background">
+                    Senior Frontend Engineer
+                  </h4>
+                  <div
+                    class="text-cyan-600 text-sm font-bold mb-4 uppercase tracking-widest"
+                  >
+                    TWO-RUN IT-SOLUTIONS GmbH
+                  </div>
+                  <ul
+                    class="text-on-surface-variant text-sm leading-relaxed list-disc pl-5 space-y-1"
+                  >
+                    <li>
+                      Leading front-end development of an ERP platform Racon360®
+                      for a German fiber infrastructure company
+                    </li>
+                    <li>
+                      Led the refactoring of a legacy codebase, delivering a 39%
+                      increase in application performance and significantly
+                      improving system stability
+                    </li>
+                    <li>
+                      Architected scalable component structures and optimized
+                      application performance
+                    </li>
+                    <li>
+                      Translated complex business requirements into intuitive
+                      user interfaces
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Node 2 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="text-right pr-12 hidden md:block">
+                  <div
+                    class="text-on-surface-variant font-bold text-lg tracking-tighter"
+                  >
+                    2023 — 2025
+                  </div>
+                  <div
+                    class="text-on-surface-variant text-xs font-mono uppercase"
+                  >
+                    IZMIR, TURKEY
+                  </div>
+                </div>
+                <div class="relative pl-12 md:pl-12">
+                  <div
+                    class="absolute left-[-6px] md:left-[-6px] top-2 w-3 h-3 border-2 border-cyan-800 rounded-full bg-white"
+                  ></div>
+                  <h4 class="text-xl font-bold mb-1 text-on-background/80">
+                    Mid-Level Frontend Engineer
+                  </h4>
+                  <div
+                    class="text-on-surface-variant text-sm font-bold mb-4 uppercase tracking-widest"
+                  >
+                    FEATUREMIND TECHNOLOGIES
+                  </div>
+                  <ul
+                    class="text-on-surface-variant text-sm leading-relaxed list-disc pl-5 space-y-1"
+                  >
+                    <li>
+                      Contributed to nahdi.com, an international e-commerce
+                      platform serving 200M+ users
+                    </li>
+                    <li>
+                      Developed reusable and accessible UI components to enhance
+                      user experience
+                    </li>
+                    <li>
+                      Collaborated cross-functionally with UX/UI designers and
+                      backend engineers
+                    </li>
+                    <li>
+                      Improved performance and responsiveness across multiple
+                      devices and browsers
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Node 3 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="text-right pr-12 hidden md:block">
+                  <div
+                    class="text-on-surface-variant font-bold text-lg tracking-tighter"
+                  >
+                    2021 — 2023
+                  </div>
+                  <div
+                    class="text-on-surface-variant text-xs font-mono uppercase"
+                  >
+                    IZMIR, TURKEY
+                  </div>
+                </div>
+                <div class="relative pl-12 md:pl-12">
+                  <div
+                    class="absolute left-[-6px] md:left-[-6px] top-2 w-3 h-3 border-2 border-cyan-800 rounded-full bg-white"
+                  ></div>
+                  <h4 class="text-xl font-bold mb-1 text-on-background/80">
+                    Frontend Engineer
+                  </h4>
+                  <div
+                    class="text-on-surface-variant text-sm font-bold mb-4 uppercase tracking-widest"
+                  >
+                    Mepsan Payments
+                  </div>
+                  <ul
+                    class="text-on-surface-variant text-sm leading-relaxed list-disc pl-5 space-y-1"
+                  >
+                    <li>
+                      Developed a next-generation payment system used by 30,000+
+                      active users
+                    </li>
+                    <li>
+                      Built complex data-driven tables and advanced systems
+                    </li>
+                    <li>
+                      Implemented secure token-based authentication and session
+                      management
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA Section -->
+      <section
+        class="py-24 px-8 relative overflow-hidden bg-white"
+        id="contact"
+      >
+        <div
+          class="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 rounded-full blur-[120px]"
+        ></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+          <h2
+            class="text-5xl md:text-6xl font-bold tracking-tighter mb-8 text-on-background"
+          >
+            READY TO DEPLOY THE FUTURE?
+          </h2>
+          <p class="text-on-surface-variant text-xl mb-12 max-w-2xl mx-auto">
+            Currently accepting select projects for future. Let's build
+            something technically superior.
+          </p>
+          <div
+            class="flex flex-col md:flex-row justify-center items-center gap-8"
+          >
+            <button
+              onclick="window.location.href = 'mailto:yekta.ulas97@gmail.com'"
+              class="px-10 py-5 bg-cyan-800 text-white font-bold rounded-lg shadow-2xl shadow-cyan-800/10 hover:scale-[1.02] transition-all uppercase tracking-widest text-sm"
+            >
+              GET IN TOUCH
+            </button>
+            <div class="flex items-center justify-center gap-8">
+              <a
+                class="text-on-surface-variant hover:text-cyan-800 transition-colors font-mono text-[0.7rem] font-bold uppercase tracking-widest"
+                href="https://www.linkedin.com/in/yekta-ula%C5%9F-kesik-9a2bb5186/"
+                target="_blank"
+                >LINKEDIN</a
+              >
+              <a
+                class="text-on-surface-variant hover:text-cyan-800 transition-colors font-mono text-[0.7rem] font-bold uppercase tracking-widest"
+                href="https://github.com/yektaulas"
+                target="_blank"
+                >GITHUB</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer from COMPONENTS_8 -->
+    <footer
+      class="bg-[#F9F6F5] w-full font-['Space_Grotesk'] uppercase tracking-[0.1em] text-[0.7rem]"
+    >
+      <div
+        class="flex flex-col md:flex-row justify-between items-center px-12 py-12 w-full max-w-screen-2xl mx-auto border-t border-[#AFACAC]/15"
+      >
+        <div class="text-[#2F2E2E]/60">
+          © 2026 YEKTA ULAS KESIK. ALL RIGHTS RESERVED.
+        </div>
+        <div class="flex gap-8 mt-6 md:mt-0">
+          <a
+            class="text-[#2F2E2E]/60 hover:text-cyan-800 transition-colors focus:outline-none focus:underline"
+            href="https://github.com/yektaulas"
+            target="_blank"
+            >GitHub</a
+          >
+          <a
+            class="text-[#2F2E2E]/60 hover:text-cyan-800 transition-colors focus:outline-none focus:underline"
+            href="https://www.linkedin.com/in/yekta-ula%C5%9F-kesik-9a2bb5186/"
+            target="_blank"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
