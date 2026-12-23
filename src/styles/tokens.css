@@ -1,0 +1,17 @@
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --muted: #595959;
+  --muted-on-black: #d0d0d0;
+
+  --racon360: #5b1fe0;
+  --suedstadt: #24613a;
+  --nahdi: #b0248f;
+  --reelzam: #4c9c3f;
+  --mepsan: #0089ad;
+
+  --font: 'Schibsted Grotesk', 'Schibsted Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --page: 1440px;
+  --column-gap: 128px;
+}
